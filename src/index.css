@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-page: #fafafa;
+    --bg-card: #ffffff;
+    --bg-card-80: rgba(255,255,255,0.8);
+    --bg-muted: #f5f5f7;
+    --bg-muted2: #ebebeb;
+    --border-default: #e8e8ed;
+    --border-light: #f0f0f2;
+    --text-1: #1d1d1f;
+    --text-2: #6e6e73;
+    --text-3: #86868b;
+    --accent: #1d1d1f;
+    --accent-hover: #000000;
+    --accent-soft: rgba(29,29,31,0.06);
+  }
+
+  html.dark {
+    --bg-page: #0d0d0d;
+    --bg-card: #1c1c1e;
+    --bg-card-80: rgba(28,28,30,0.8);
+    --bg-muted: #1a1a1c;
+    --bg-muted2: #2c2c2e;
+    --border-default: #2c2c2e;
+    --border-light: #232325;
+    --text-1: #f5f5f7;
+    --text-2: #a1a1a6;
+    --text-3: #6e6e73;
+    --accent: #ffffff;
+    --accent-hover: #e5e5e5;
+    --accent-soft: rgba(255,255,255,0.08);
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--bg-page);
+    color: var(--text-1);
+    font-family: 'DM Sans', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold text-sm transition-all duration-200 hover:scale-[1.02] active:scale-[0.98];
+    background: var(--accent);
+    color: var(--bg-card);
+  }
+  .btn-primary:hover { background: var(--accent-hover); }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold text-sm transition-all duration-200 active:scale-[0.98];
+    background: var(--bg-muted);
+    color: var(--text-1);
+    border: 1px solid var(--border-default);
+  }
+  .btn-secondary:hover { background: var(--bg-muted2); }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-medium text-sm transition-all duration-200;
+    color: var(--text-2);
+  }
+  .btn-ghost:hover { background: var(--bg-muted); }
+
+  .btn-danger {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-medium text-sm transition-all duration-200;
+    background: #fef2f2; color: #dc2626;
+  }
+  .btn-danger:hover { background: #fee2e2; }
+  html.dark .btn-danger { background: rgba(153,27,27,0.2); color: #f87171; }
+  html.dark .btn-danger:hover { background: rgba(153,27,27,0.3); }
+
+  .card {
+    border-radius: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    background: var(--bg-card);
+    border: 1px solid var(--border-default);
+  }
+
+  .input {
+    @apply w-full px-4 py-3 rounded-xl text-sm transition-all duration-200;
+    background: var(--bg-card);
+    border: 1px solid var(--border-default);
+    color: var(--text-1);
+  }
+  .input::placeholder { color: var(--text-3); }
+  .input:focus { outline: none; box-shadow: 0 0 0 2px var(--accent-soft); border-color: var(--accent); }
+
+  .label {
+    @apply text-xs font-semibold uppercase tracking-wider;
+    color: var(--text-3);
+  }
+
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-lg text-xs font-semibold;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200;
+    color: var(--text-2);
+  }
+  .sidebar-link:hover { background: var(--bg-muted); }
+  .sidebar-link.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d2d2d7; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #86868b; }
+html.dark ::-webkit-scrollbar-thumb { background: #3a3a3c; }
+html.dark ::-webkit-scrollbar-thumb:hover { background: #545456; }
